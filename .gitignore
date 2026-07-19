@@ -1,1 +1,5 @@
 *_bundle.py
+.bundlespec
+.SRCINFO
+*.tar.*
+dist/*

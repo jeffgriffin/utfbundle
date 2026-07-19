@@ -10,7 +10,7 @@ include = ["src/utfbundle.py"]
 
 [project]
 name = "utfbundle"
-version = "0.1.0"
+version = "0.1.1"
 description = "Pack a directory of text files into one self-extracting Python script, and unpack it back."
 readme = "README.md"
 requires-python = ">=3.8"
@@ -19,7 +19,7 @@ license-files = ["LICENSE"]
 authors = [
   { name = "Jeff Griffin", email = "pypi@brainslugsolutions.com" },
 ]
-keywords = ["bundle", "archive", "text", "cli", "directory", "self-extracting"]
+keywords = ["bundle", "archive", "text", "cli", "directory", "self-extracting", "single-file", "directory-to-file", "llm-upload", "chatgpt-upload", "claude-projects", "flat-file-upload", "github-gist-upload", "reversible-archive"]
 classifiers = [
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",

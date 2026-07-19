@@ -3,12 +3,14 @@
 Packs a directory of text files into a single Python script, and unpacks
 it back into an identical directory tree.
 
-Some workflows only accept a single file, or a single block of pasted
-text (a chat window, a text box in a web tool, a single attachment
-field). If what you want to share is actually a small directory of files 
-that's unwieldy: pasting each file in separately loses the directory 
-structure, and a zip file isn't always usable in a text-only context
-or readable in aggregate.
+Useful for uploading a folder to GitHub Gist, ChatGPT, Claude Projects, 
+or any other tool that only accepts flat files, single files, or text 
+blocks. These interfaces typically flatten directory structure on upload, 
+so anything nested under subdirectories loses its path once it's in context.
+
+Reaching for an archiver _might_ be an option in some of these cases,
+unless text files inside the archive need to be read by a bot or AI 
+integration.
 
 `utfbundle` writes a directory's contents into one `.py` file, with
 each original file's path and content stored inside it as plain text
