@@ -3,32 +3,39 @@
 Packs a directory of text files into a single Python script, and unpacks
 it back into an identical directory tree.
 
-## Why
-
 Some workflows only accept a single file, or a single block of pasted
-text — a chat window, a text box in a web tool, a single attachment
-field. If the thing you have is actually a small directory of files —
-source, config, a few modules — that's awkward: pasting each file in
-separately loses the directory structure, and a zip file isn't always
-usable in a text-only context.
+text (a chat window, a text box in a web tool, a single attachment
+field). If what you want to share is actually a small directory of files 
+that's unwieldy: pasting each file in separately loses the directory 
+structure, and a zip file isn't always usable in a text-only context
+or readable in aggregate.
 
 `utfbundle` writes a directory's contents into one `.py` file, with
-each original file's path and content stored as plain text inside it.
-Running that file writes every file back out, unchanged, to a directory
-of your choosing. Packing and unpacking are inverses — nothing is
-compressed or re-encoded in between.
+each original file's path and content stored inside it as plain text
+where possible, or base64 for anything that isn't valid UTF-8. Running
+that file writes every file back out, unchanged, to a directory of your
+choosing. Packing and unpacking are inverses.  Files come back out
+byte-for-byte identical, whichever form they were stored in.
 
-## What it isn't
+Not intended to be a general-purpose archiver. No compression, no 
+encryption. `tar` or `zip` already cover those use cases. This is 
+specifically for the case where the constraint is "one plain text file,
+exactly reversible" including directories that have a few binary files 
+mixed in with the text.
 
-Not a general-purpose archiver. No compression, no binary file support,
-no encryption. `tar` or `zip` already cover those. This is specifically
-for the case where the constraint is "one plain text file, exactly
-reversible."
+## Install
+
+```bash
+pip install utfbundle
+```
+
+This installs the `utfbundle` command (and pulls in `pathspec` as a
+dependency automatically).
 
 ## Requirements
 
 - Python 3.8+
-- [`pathspec`](https://pypi.org/project/pathspec/): `pip install pathspec`
+- [`pathspec`](https://pypi.org/project/pathspec/) (installed automatically with the package above; `pip install pathspec` if running from source)
 
 ## Quick start
 
@@ -61,7 +68,7 @@ You can also pack a specific directory rather than the current one:
 ```
 
 Here, since a named directory was packed rather than `.`, the bundle's
-default destination is a subdirectory named after it — running
+default destination is a subdirectory named after it.  Running
 `project_bundle.py` with no arguments elsewhere recreates
 `path/to/project/` as `project/`.
 
@@ -110,12 +117,22 @@ List broad includes first, then narrow with `!`.
 
 ## Limitations
 
-- **Text only.** Binary files are skipped with a warning.
+- **Binary files are supported, but not free.** Each file is read as
+  UTF-8 text; if that fails, it's stored instead as base64 inside the
+  bundle (and a note is printed to stderr) and decoded back to exact
+  bytes on extract. Either way the round-trip is exact, but base64
+  content isn't meant to be read by eye the way the text entries are,
+  and it inflates that file's size by roughly a third.
 - **No secret-scanning.** It bundles whatever the patterns match. Keep
   credentials and `.env` files out via `.bundlespec`, the same way you
   would for a commit.
 - **No compression.** Bundle size is roughly the sum of the included
-  files' sizes.
+  files' sizes (plus the base64 overhead on any binary files).
+- **Non-UTF-8 text is treated as binary.** A file in Latin-1,
+  Windows-1252, UTF-16, etc. will fail the UTF-8 decode check and get
+  stored as base64 rather than as a readable literal. It still
+  round-trips exactly.  This only affects whether it's human-readable
+  inside the bundle file.
 
 ## License
 
